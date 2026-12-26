@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fdf3e3">
+<link rel="icon" href="data:,">
+<title>くっつけ！げんし</title>
+  <script type="module" crossorigin src="./assets/index-DCDUnFgU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ewHwF2r3.css">
+</head>
+<body>
+<div id="play" hidden>
+  <header id="top">
+    <b id="time"></b>
+    <b id="score"></b>
+    <div id="combo"><b></b><small></small><i></i></div>
+    <button id="mute" type="button" class="icon"></button>
+  </header>
+  <div id="course"><i id="goalFlag"></i><i id="him" class="run"></i><i id="me" class="run"></i><span id="passed"></span></div>
+  <div id="shelf"><div id="items"></div><div id="banner" hidden></div></div>
+  <section id="bench">
+    <p id="ask"></p>
+    <p id="label"></p>
+    <div id="gauge"><i></i></div>
+    <button id="clear" type="button"></button>
+  </section>
+  <div id="hints"></div>
+  <div id="board"></div>
+  <button id="join" type="button"></button>
+  <canvas id="cv"></canvas>
+  <div id="finger" hidden><svg viewBox="0 0 48 60"><path d="M17 33V9a6 6 0 0 1 12 0v16l9 2.4a7 7 0 0 1 5 7.8L41 48a10 10 0 0 1-10 8h-7a11 11 0 0 1-9-4.8L6 39.5a5 5 0 0 1 7.4-6.5z" fill="#fff" stroke="#6b4b36" stroke-width="3" stroke-linejoin="round"/></svg></div>
+  <div id="ready" hidden></div>
+</div>
+<div id="title" class="panel">
+  <div id="logo"></div>
+  <h1 data-t="title"></h1>
+  <p id="titleBest"></p>
+  <button id="start" type="button" class="big" data-t="start"></button>
+  <div class="row"><button id="book1" type="button" class="sub" data-t="book"></button><button id="lang" type="button" class="sub" data-t="lang"></button></div>
+</div>
+<div id="end" class="panel dim" hidden><div class="card">
+  <p class="score"><span id="endScore"></span><small data-t="points"></small></p><p id="endBest"></p>
+  <div id="endBig"></div><div id="endNew"></div>
+  <button id="again" type="button" class="big" data-t="again"></button><button id="book2" type="button" class="sub" data-t="book"></button>
+</div></div>
+<div id="book" class="panel" hidden>
+  <header><h2 data-t="book"></h2><span id="bookCount"></span><button id="bookClose" type="button" class="sub" data-t="close"></button></header>
+  <div id="grid"></div>
+  <footer><button id="bookPrev" type="button" class="sub" data-t="prev"></button><span id="bookPage"></span><button id="bookNext" type="button" class="sub" data-t="nextPage"></button></footer>
+  <div id="page" hidden><div class="card"><div id="pagePics"></div><h2 id="pageName"></h2><p id="pageFormula"></p><p id="pageText"></p><p id="pageRx"></p><button id="pageClose" type="button" class="sub" data-t="close"></button></div></div>
+</div>
+</body>
+</html>
