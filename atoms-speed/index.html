@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#fdf3e3">
 <link rel="icon" href="data:,">
 <title>くっつけ！げんし</title>
-  <script type="module" crossorigin src="./assets/index-xKPwrzxO.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CCtu6M7q.css">
+  <script type="module" crossorigin src="./assets/index-CkUr7-al.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-RPMGcKb4.css">
 </head>
 <body>
 <div id="play" hidden>
@@ -21,9 +21,10 @@
   <div id="course"><i id="goalFlag"></i><i id="him" class="run"></i><i id="me" class="run"></i><span id="passed"></span></div>
   <div id="shelf"><div id="items"></div><div id="banner" hidden></div></div>
   <section id="bench">
-    <button id="quest" type="button" hidden><img id="face" src="./img/teacher_face_normal.webp" alt=""><span id="ask1"></span></button>
+    <button id="quest" type="button" hidden><img id="face" src="./img/teacher_face_normal.webp" alt=""><span id="ask1"></span></button><span id="bonus" hidden></span>
     <div id="sensei"><div><img class="normal" src="./img/teacher_normal.webp" alt=""><img class="talk" src="./img/teacher_talk.webp" alt=""><img class="happy" src="./img/teacher_happy.webp" alt=""><img class="wow" src="./img/teacher_wow.webp" alt=""><img class="think" src="./img/teacher_think.webp" alt=""><img class="cheer" src="./img/teacher_cheer.webp" alt=""></div></div>
     <button id="bubble" type="button" hidden><span></span></button>
+    <div id="reveal" hidden></div>
     <p id="label"></p>
     <div id="gauge"><i></i></div>
     <button id="clear" type="button"></button>
@@ -37,12 +38,18 @@
   <div id="ready" hidden></div>
 </div>
 <div id="title" class="panel">
-  <div id="logo"></div>
-  <h1 data-t="title"></h1>
+  <div id="scene">
+    <div id="sky"></div>
+    <h1 data-t="title"></h1>
+    <div id="mol"></div>
+    <div id="peek"></div>
+    <div id="logo"></div>
+  </div>
+  <button id="start" type="button"><span data-t="start"></span></button>
+  <div class="row"><button id="book1" type="button" data-t="book"></button><button id="lang" type="button" data-t="lang"></button><button id="mute2" type="button"></button></div>
   <p id="titleBest"></p>
-  <button id="start" type="button" class="big" data-t="start"></button>
-  <div class="row"><button id="book1" type="button" class="sub" data-t="book"></button><button id="lang" type="button" class="sub" data-t="lang"></button></div>
 </div>
+<div id="flash" hidden></div>
 <div id="end" class="panel dim" hidden><div class="card">
   <p class="score"><span id="endScore"></span><small data-t="points"></small></p><p id="endBest"></p>
   <div id="endBig"></div><div id="endSay"><img src="./img/teacher_cheer.webp" alt=""><p></p></div><div id="endNew"></div>
