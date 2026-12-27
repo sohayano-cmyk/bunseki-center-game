@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#fdf3e3">
+<meta name="theme-color" content="#04103c">
 <link rel="icon" href="data:,">
 <title>くっつけ！げんし</title>
-  <script type="module" crossorigin src="./assets/index-CkUr7-al.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-RPMGcKb4.css">
+  <script type="module" crossorigin src="./assets/index-BAHm8QpF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BPH3JvIe.css">
 </head>
 <body>
 <div id="play" hidden>
@@ -17,12 +17,14 @@
     <b id="score"></b>
     <div id="combo"><b></b><small></small><i></i></div>
     <button id="mute" type="button" class="icon"></button>
+    <button id="skip" type="button" data-t="skip"></button>
   </header>
-  <div id="course"><i id="goalFlag"></i><i id="him" class="run"></i><i id="me" class="run"></i><span id="passed"></span></div>
+  <div id="course"><i id="goalFlag"></i><i id="him" class="run"></i><i id="me" class="run"></i><span id="passed"></span><div id="steps"></div></div>
   <div id="shelf"><div id="items"></div><div id="banner" hidden></div></div>
   <section id="bench">
     <button id="quest" type="button" hidden><img id="face" src="./img/teacher_face_normal.webp" alt=""><span id="ask1"></span></button><span id="bonus" hidden></span>
-    <div id="sensei"><div><img class="normal" src="./img/teacher_normal.webp" alt=""><img class="talk" src="./img/teacher_talk.webp" alt=""><img class="happy" src="./img/teacher_happy.webp" alt=""><img class="wow" src="./img/teacher_wow.webp" alt=""><img class="think" src="./img/teacher_think.webp" alt=""><img class="cheer" src="./img/teacher_cheer.webp" alt=""></div></div>
+    <div id="sensei"><div><img class="normal" src="./img/teacher_normal.webp" alt=""><img class="talk" src="./img/teacher_talk.webp" alt=""><img class="happy" src="./img/teacher_happy.webp" alt=""><img class="wow" src="./img/teacher_wow.webp" alt=""><img class="think" src="./img/teacher_think.webp" alt=""><img class="cheer" src="./img/teacher_cheer.webp" alt=""><img class="pose" alt=""></div></div>
+    <div id="goal"></div>
     <button id="bubble" type="button" hidden><span></span></button>
     <div id="reveal" hidden></div>
     <p id="label"></p>
@@ -34,7 +36,8 @@
   <button id="join" type="button"></button>
   <canvas id="cv"></canvas>
   <b id="extra"></b>
-  <div id="finger" hidden><svg viewBox="0 0 48 60"><path d="M17 33V9a6 6 0 0 1 12 0v16l9 2.4a7 7 0 0 1 5 7.8L41 48a10 10 0 0 1-10 8h-7a11 11 0 0 1-9-4.8L6 39.5a5 5 0 0 1 7.4-6.5z" fill="#fff" stroke="#6b4b36" stroke-width="3" stroke-linejoin="round"/></svg></div>
+  <div id="finger" hidden><img src="./img/hand.webp" alt=""><img src="./img/hand_press.webp" alt=""></div>
+  <div id="burst"></div>
   <div id="ready" hidden></div>
 </div>
 <div id="title" class="panel">
@@ -46,17 +49,24 @@
     <div id="logo"></div>
   </div>
   <button id="start" type="button"><span data-t="start"></span></button>
-  <div class="row"><button id="book1" type="button" data-t="book"></button><button id="lang" type="button" data-t="lang"></button><button id="mute2" type="button"></button></div>
+  <div class="row"><button id="book1" type="button" data-t="book"></button><button id="how1" type="button" data-t="how"></button><button id="lang" type="button" data-t="lang"></button><button id="mute2" type="button"></button></div>
   <p id="titleBest"></p>
 </div>
+<div id="how" class="panel" hidden>
+  <header><h2 data-t="how"></h2><button id="howClose" type="button" class="sub" data-t="close"></button></header>
+  <div id="howList"></div>
+  <button id="practice" type="button" class="big" data-t="practice"></button>
+</div>
+<div id="invite" class="panel dim" hidden><div class="card"><img src="./img/teacher_together.webp" alt=""><p data-t="invite"></p><button id="inviteYes" type="button" class="big" data-t="practice"></button><button id="inviteNo" type="button" class="sub" data-t="playNow"></button></div></div>
 <div id="flash" hidden></div>
 <div id="end" class="panel dim" hidden><div class="card">
   <p class="score"><span id="endScore"></span><small data-t="points"></small></p><p id="endBest"></p>
-  <div id="endBig"></div><div id="endSay"><img src="./img/teacher_cheer.webp" alt=""><p></p></div><div id="endNew"></div>
+  <div id="endBig"></div><div id="endSay"><img src="./img/teacher_point_right.webp" alt=""><p></p></div><div id="endNew"></div><div id="endGrow"></div>
   <button id="again" type="button" class="big" data-t="again"></button><button id="book2" type="button" class="sub" data-t="book"></button>
 </div></div>
 <div id="book" class="panel" hidden>
-  <header><h2 data-t="book"></h2><span id="bookCount"></span><button id="bookClose" type="button" class="sub" data-t="close"></button></header>
+  <header><img id="bookIcon" alt=""><h2 id="bookName"></h2><span id="bookCount"></span><button id="bookClose" type="button" class="sub"></button></header>
+  <div id="groups"></div>
   <div id="grid"></div>
   <footer><button id="bookPrev" type="button" class="sub" data-t="prev"></button><span id="bookPage"></span><button id="bookNext" type="button" class="sub" data-t="nextPage"></button></footer>
   <div id="page" hidden><div class="card"><div id="pagePics"></div><h2 id="pageName"></h2><p id="pageFormula"></p><p id="pageText"></p><p id="pageRx"></p><button id="pageClose" type="button" class="sub" data-t="close"></button></div></div>
