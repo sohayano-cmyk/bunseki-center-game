@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#fdf3e3">
 <link rel="icon" href="data:,">
 <title>くっつけ！げんし</title>
-  <script type="module" crossorigin src="./assets/index-_moaj-NL.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DAI6MWZ0.css">
+  <script type="module" crossorigin src="./assets/index-B3cm5jlO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CEoIAoUt.css">
 </head>
 <body>
 <div id="play" hidden>
@@ -21,15 +21,17 @@
   <div id="course"><i id="goalFlag"></i><i id="him" class="run"></i><i id="me" class="run"></i><span id="passed"></span></div>
   <div id="shelf"><div id="items"></div><div id="banner" hidden></div></div>
   <section id="bench">
+    <button id="quest" type="button" hidden><img id="face" src="./img/mol_teacher_face.webp" alt=""><span id="ask1"></span></button>
     <p id="ask"></p>
     <p id="label"></p>
     <div id="gauge"><i></i></div>
     <button id="clear" type="button"></button>
   </section>
-  <div id="hints"><button type="button"></button><button type="button"></button><button type="button"></button></div>
+  <div id="hints"><div id="track"></div><div id="next" hidden><button type="button"></button><button type="button"></button><button type="button"></button></div></div>
   <div id="board"></div>
   <button id="join" type="button"></button>
   <canvas id="cv"></canvas>
+  <b id="extra"></b>
   <div id="finger" hidden><svg viewBox="0 0 48 60"><path d="M17 33V9a6 6 0 0 1 12 0v16l9 2.4a7 7 0 0 1 5 7.8L41 48a10 10 0 0 1-10 8h-7a11 11 0 0 1-9-4.8L6 39.5a5 5 0 0 1 7.4-6.5z" fill="#fff" stroke="#6b4b36" stroke-width="3" stroke-linejoin="round"/></svg></div>
   <div id="ready" hidden></div>
 </div>
@@ -42,7 +44,7 @@
 </div>
 <div id="end" class="panel dim" hidden><div class="card">
   <p class="score"><span id="endScore"></span><small data-t="points"></small></p><p id="endBest"></p>
-  <div id="endBig"></div><div id="endNew"></div>
+  <div id="endBig"></div><div id="endSay"><img src="./img/mol_teacher_smile.webp" alt=""><p></p></div><div id="endNew"></div>
   <button id="again" type="button" class="big" data-t="again"></button><button id="book2" type="button" class="sub" data-t="book"></button>
 </div></div>
 <div id="book" class="panel" hidden>
