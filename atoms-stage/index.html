@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#04103c">
 <link rel="icon" href="data:,">
 <title>くっつけ！げんし</title>
-  <script type="module" crossorigin src="./assets/index-DsJh-tib.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D2MKBWub.css">
+  <script type="module" crossorigin src="./assets/index-C3hf4hE6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D1ucG5Cv.css">
 </head>
 <body>
 <div id="play" hidden>
@@ -40,12 +40,14 @@
   </section>
   <div id="hints"><div id="track"></div><div id="next" hidden><button type="button"></button><button type="button"></button><button type="button"></button></div></div>
   <div id="board"></div>
+  <button id="palBtn" type="button" hidden></button>
   <button id="join" type="button"></button>
   <canvas id="cv"></canvas>
   <b id="extra"></b>
   <div id="finger" hidden><img src="./img/hand.webp" alt=""><img src="./img/hand_press.webp" alt=""></div>
   <div id="burst"></div>
   <div id="ready" hidden></div>
+  <div id="cut" hidden><div id="cutArt"><img id="cutPic" alt=""></div><b id="cutName"></b></div>
 </div>
 <div id="title" class="panel">
   <div id="scene">
@@ -76,7 +78,9 @@
   <button id="freeBtn" type="button" class="big"></button>
 </div>
 <div id="drillEnd" class="panel dim" hidden><div class="card"><div class="head"><img id="drillFace" alt=""><h2></h2><img id="drillStar" alt=""></div><div id="drillBody"></div><div class="act"><button id="drillMain" type="button" class="big"></button><div class="row"><button id="drillUndo" type="button" class="sub"></button><button id="drillList" type="button" class="sub"></button></div></div></div></div>
-<div id="place" class="panel dim" hidden><div class="card"><h2></h2><div id="foes"></div><p id="shellRule"></p><div class="conds"><p data-t="starsHead"></p><div class="goals"></div></div><div class="act"><button id="placeGo" type="button" class="big" data-t="go"></button><button id="placeClose" type="button" class="sub" data-t="close"></button></div></div></div>
+<div id="place" class="panel dim" hidden><div class="card"><h2></h2><div id="foes"></div><p id="shellRule"></p><div class="conds"><p data-t="starsHead"></p><div class="goals"></div></div><div class="act"><button id="palPick" type="button" hidden></button><button id="placeGo" type="button" class="big" data-t="go"></button><button id="placeClose" type="button" class="sub" data-t="close"></button></div></div></div>
+<div id="pals" class="panel dim" hidden><div class="card"><div id="palRow" class="palRow"></div><h2 id="palName"></h2><b id="palPow" class="pow"></b><p id="palSay" class="powSay"></p><button id="palOk" type="button" class="big">OK</button></div></div>
+<div id="friend" class="panel" hidden><div id="friendArt"><img id="friendPic" alt=""></div><b id="friendNew"></b><b id="friendName"></b><b id="friendPow" class="pow"></b><p id="friendSay" class="powSay"></p><button id="friendOk" type="button" class="big"></button></div>
 <div id="pause" class="panel dim" hidden><div class="card"><button id="resume" type="button" class="big" data-t="resume"></button><div class="row"><button id="quit" type="button" class="sub"></button>
     <button id="mute" type="button" class="icon"></button>
 </div></div></div>
@@ -91,6 +95,7 @@
   <header><img id="bookIcon" alt=""><h2 id="bookName"></h2><span id="bookCount"></span><button id="bookClose" type="button" class="sub"></button></header>
   <div id="groups"></div>
   <div id="grid"></div>
+  <div id="palPage" hidden><div id="bookPals" class="palRow"></div><div id="palStage"><img id="palArt" alt=""></div><div id="palText"><b id="palName2"></b><b id="palPow2" class="pow"></b><p id="palSay2" class="powSay"></p><div id="palChem"></div></div></div>
   <footer><button id="bookPrev" type="button" class="sub" data-t="prev"></button><span id="bookPage"></span><button id="bookNext" type="button" class="sub" data-t="nextPage"></button></footer>
   <div id="page" hidden><div class="card"><div id="pagePics"></div><h2 id="pageName"></h2><p id="pageFormula"></p><p id="pageText"></p><p id="pageRx"></p><button id="pageClose" type="button" class="sub" data-t="close"></button></div></div>
 </div>
