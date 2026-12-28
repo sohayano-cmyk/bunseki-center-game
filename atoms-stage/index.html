@@ -7,26 +7,32 @@
 <meta name="theme-color" content="#04103c">
 <link rel="icon" href="data:,">
 <title>くっつけ！げんし</title>
-  <script type="module" crossorigin src="./assets/index-DWWpQVzn.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cf1VnB-q.css">
+  <script type="module" crossorigin src="./assets/index-Eix6SiZj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DwNWei0F.css">
 </head>
 <body>
 <div id="play" hidden>
   <header id="top">
     <b id="time"></b>
+    <b id="aim"></b>
+    <span id="leftN"></span>
     <b id="score"></b>
     <div id="combo"><b></b><small></small><i></i></div>
     <button id="home" type="button" class="icon"></button>
     <button id="skip" type="button" data-t="skip"></button>
   </header>
-  <div id="course"><i id="goalFlag"></i><i id="him" class="run"></i><i id="me" class="run"></i><span id="passed"></span><div id="steps"></div><div id="foebar" class="fo"><i></i><b></b><span></span></div><u id="weak" class="fo weakTag"></u></div>
+  <div id="course"><i id="goalFlag"></i><i id="him" class="run"></i><i id="me" class="run"></i><span id="passed"></span><div id="steps"></div><div id="foebar" class="fo"><i></i><i></i><b></b><em></em><span></span></div><u id="weak" class="fo weakTag"></u><button id="undo" type="button" data-t="undo"></button><button id="retry" type="button" data-t="again"></button><button id="help" type="button" data-t="help"></button></div>
   <div id="shelf"><div id="items"></div><div id="banner" hidden></div></div>
   <section id="bench">
+    <div id="arena" hidden></div>
     <button id="quest" type="button" hidden><img id="face" src="./img/teacher_face_normal.webp" alt=""><span id="ask1"></span></button><span id="bonus" hidden></span>
     <div id="sensei"><div><img class="normal" src="./img/teacher_normal.webp" alt=""><img class="talk" src="./img/teacher_talk.webp" alt=""><img class="happy" src="./img/teacher_happy.webp" alt=""><img class="wow" src="./img/teacher_wow.webp" alt=""><img class="think" src="./img/teacher_think.webp" alt=""><img class="cheer" src="./img/teacher_cheer.webp" alt=""><img class="pose" alt=""></div></div>
-    <div id="foe" hidden><img alt=""><i></i><s></s></div>
+    <div id="leaving" hidden><img src="./img/teacher_walk1.webp" alt=""><img src="./img/teacher_walk2.webp" alt=""></div>
+    <div id="foe" hidden><i class="ray"></i><div class="act"><div class="hit"><div class="lean"><div class="flo"><img class="pre" alt=""><img class="back" alt=""><div class="bre"><img class="pic" alt=""><img class="blink" alt=""></div><img class="front" alt=""></div></div><div class="shell"><img alt=""><img alt=""></div></div></div><s class="veil"></s></div>
+    <div id="boost" hidden><b>×1.5</b><i></i></div>
+    <div id="eqs" hidden></div>
     <div id="goal"></div>
-    <button id="bubble" type="button" hidden><span></span></button>
+    <button id="bubble" type="button" hidden><span></span><img alt=""></button>
     <div id="reveal" hidden></div>
     <p id="label"></p>
     <div id="gauge"><i></i></div>
@@ -62,9 +68,15 @@
 <div id="map" class="panel" hidden>
   <div id="sea"><div id="walker" data-step="1"><span><img src="./img/teacher_walk1.webp" alt=""><img src="./img/teacher_walk2.webp" alt=""></span></div></div>
   <header><button id="toTitle" type="button" class="icon"></button><h2 data-t="map"></h2><div id="stars"><img src="./img/star_on.webp" alt=""><span id="starSum"></span></div></header>
-  <button id="rush" type="button"></button>
+  <div id="modes"><button id="rush" type="button"></button><button id="chainBtn" type="button"></button></div>
 </div>
-<div id="place" class="panel dim" hidden><div class="card"><h2></h2><div id="foes"></div><div class="goals"></div><div class="act"><button id="placeGo" type="button" class="big" data-t="go"></button><button id="placeClose" type="button" class="sub" data-t="close"></button></div></div></div>
+<div id="drills" class="panel" hidden>
+  <header><button id="drillsBack" type="button" class="icon"></button><h2 data-t="chainMode"></h2><div class="sum"><img src="./img/star_on.webp" alt=""><span id="drillSum"></span></div></header>
+  <div id="levels"></div>
+  <button id="freeBtn" type="button" class="big"></button>
+</div>
+<div id="drillEnd" class="panel dim" hidden><div class="card"><div class="head"><img id="drillFace" alt=""><h2></h2><img id="drillStar" alt=""></div><div id="drillBody"></div><div class="act"><button id="drillMain" type="button" class="big"></button><div class="row"><button id="drillUndo" type="button" class="sub"></button><button id="drillList" type="button" class="sub"></button></div></div></div></div>
+<div id="place" class="panel dim" hidden><div class="card"><h2></h2><div id="foes"></div><p id="shellRule"></p><div class="goals"></div><div class="act"><button id="placeGo" type="button" class="big" data-t="go"></button><button id="placeClose" type="button" class="sub" data-t="close"></button></div></div></div>
 <div id="pause" class="panel dim" hidden><div class="card"><button id="resume" type="button" class="big" data-t="resume"></button><div class="row"><button id="quit" type="button" class="sub"></button>
     <button id="mute" type="button" class="icon"></button>
 </div></div></div>
