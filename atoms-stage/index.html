@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#04103c">
 <link rel="icon" href="data:,">
 <title>くっつけ！げんし</title>
-  <script type="module" crossorigin src="./assets/index-Bbt8m3-K.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D1ucG5Cv.css">
+  <script type="module" crossorigin src="./assets/index--Y4FvnMR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C6evbIzk.css">
 </head>
 <body>
 <div id="play" hidden>
@@ -36,12 +36,12 @@
     <div id="reveal" hidden></div>
     <p id="label"></p>
     <div id="gauge"><i></i></div>
-    <button id="clear" type="button"></button>
   </section>
   <div id="hints"><div id="track"></div><div id="next" hidden><button type="button"></button><button type="button"></button><button type="button"></button></div></div>
   <div id="board"></div>
   <button id="palBtn" type="button" hidden></button>
   <button id="join" type="button"></button>
+  <button id="clear" type="button" disabled></button>
   <canvas id="cv"></canvas>
   <b id="extra"></b>
   <div id="finger" hidden><img src="./img/hand.webp" alt=""><img src="./img/hand_press.webp" alt=""></div>
@@ -84,7 +84,8 @@
 <div id="pause" class="panel dim" hidden><div class="card"><button id="resume" type="button" class="big" data-t="resume"></button><div class="row"><button id="quit" type="button" class="sub"></button>
     <button id="mute" type="button" class="icon"></button>
 </div></div></div>
-<div id="result" class="panel dim" hidden><div class="card"><img id="resFoe" alt=""><h2></h2><div class="goals"></div><div id="resRest"><i></i><span></span></div><div id="resSay"><img src="./img/teacher_point_right.webp" alt=""><p></p></div><div class="act"><button id="resMain" type="button" class="big"></button><div class="row"><button id="resAgain" type="button" class="sub" data-t="again"></button><button id="resMap" type="button" class="sub" data-t="toMap"></button></div></div></div></div>
+<div id="meet" class="panel" hidden><div id="meetDark"></div><div id="meetArt"><i class="ray"></i><div class="flo"><img class="pre" alt=""><img class="back" alt=""><div class="bre"><img class="pic" alt=""><img class="blink" alt=""></div><img class="front" alt=""></div><s class="veil"></s></div><div id="meetSide"><b id="meetName"></b><div id="meetAct" class="act"><p id="meetRule"></p><button id="meetGo" type="button" class="big"></button><button id="meetLater" type="button" class="sub"></button></div></div></div>
+<div id="result" class="panel dim" hidden><div class="card"><img id="resFoe" alt=""><h2></h2><div class="goals"></div><div id="resRest"><i></i><span></span></div><div id="resSay"><img src="./img/teacher_point_right.webp" alt=""><p></p></div><div class="act"><button id="resMain" type="button" class="big"></button><div class="row"><button id="resAgain" type="button" class="sub"></button><button id="resMap" type="button" class="sub" data-t="toMap"></button></div></div></div></div>
 <div id="flash" hidden></div>
 <div id="end" class="panel dim" hidden><div class="card">
   <p class="score"><span id="endScore"></span><small data-t="points"></small></p><p id="endBest"></p>
