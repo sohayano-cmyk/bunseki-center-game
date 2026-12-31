@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#091439">
+<link rel="icon" href="data:,">
+<title>むかいあいオセロ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 20%,#24459c,#091439 70%);color:#fff6d6;font:700 18px/1.6 "Hiragino Maru Gothic ProN","Zen Maru Gothic","Yu Gothic UI",Meiryo,sans-serif;text-align:center}
+main{width:min(420px,100%)}
+h1{margin:0 0 4px;font-size:clamp(34px,10vw,52px);line-height:1.15;color:#ffd76a}
+p{margin:0 0 20px}
+.st{display:flex;justify-content:center;gap:12px;margin-bottom:16px}.st i{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#666,#111 70%);box-shadow:0 5px 0 #0006}.st i+i{background:radial-gradient(circle at 35% 28%,#fff,#d8d2c4 75%)}
+label{display:block;margin-bottom:6px}
+input,button{width:100%;min-height:60px;border-radius:16px;font:inherit;font-size:22px;text-align:center}
+input{border:3px solid #7fb2ff;background:#fff;color:#16224a;padding:0 12px}
+button{margin-top:14px;border:0;background:#ffcf4d;color:#33190f;box-shadow:0 5px 0 #a86f12;cursor:pointer}
+button:disabled{opacity:.6}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#m{min-height:1.6em;margin:14px 0 0;color:#ffd0c4}
+</style>
+</head>
+<body>
+<main>
+ <div class="st" aria-hidden="true"><i></i><i></i></div>
+ <h1>むかいあい<br>オセロ</h1>
+ <form id="f" hidden>
+  <p>あいことばを いれてね</p>
+  <label for="w">あいことば</label>
+  <input id="w" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+  <button id="b">あける</button>
+ </form>
+ <p id="m" role="status">じゅんびちゅう…</p>
+</main>
+<script>
+(()=>{
+ const $=i=>document.getElementById(i),SALT='13887aec098d1d69981e404a7711bfbe',N=600000,K='mukai-othello-key',say=t=>$('m').textContent=t;
+ const hex=a=>[...new Uint8Array(a)].map(x=>x.toString(16).padStart(2,'0')).join(''),un=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+ // ひらがな・カタカナ・ぜんかく・すきまの ちがいは 気にしない
+ const norm=s=>s.normalize('NFKC').replace(/\s/g,'').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+ let data;const load=()=>data||=fetch('game.bin?v=abb03dc8').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{data=null;throw new Error('net')});
+ const derive=async w=>hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(SALT),iterations:N},await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(w)),'PBKDF2',false,['deriveBits']),256));
+ async function open(key){
+  const d=await load(),k=await crypto.subtle.importKey('raw',un(key),'AES-GCM',false,['decrypt']);
+  let html;try{html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12)))}catch{throw new Error('word')}
+  try{localStorage.setItem(K,key)}catch{}
+  document.open();document.write(html);document.close();
+ }
+ const form=t=>{$('f').hidden=false;$('b').disabled=false;say(t||'')};
+ $('f').onsubmit=async e=>{e.preventDefault();if(!$('w').value.trim())return say('あいことばを いれてね');$('b').disabled=true;say('あけています…');
+  try{await open(await derive($('w').value))}catch(x){form(x.message==='net'?'つながりません。もういちど おしてね':'あいことばが ちがうみたい');$('w').select()}};
+ let old;try{old=localStorage.getItem(K)}catch{}
+ if(!window.crypto?.subtle)say('この ブラウザでは ひらけません');
+ else if(/^[0-9a-f]{64}$/.test(old||''))open(old).catch(x=>form(x.message==='net'?'つながりません。もういちど ためしてね':''));
+ else{form();load().catch(()=>{})}
+})();
+</script>
+</body>
+</html>
