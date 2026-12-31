@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#04103c">
 <link rel="icon" href="data:,">
 <title>くっつけ！げんし</title>
-  <script type="module" crossorigin src="./assets/index-D3s01a52.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BwMgaUaL.css">
+  <script type="module" crossorigin src="./assets/index-CwqZblJK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-IUtQn1C0.css">
 </head>
 <body>
 <div id="play" hidden>
@@ -28,7 +28,8 @@
     <div id="arena" hidden></div>
     <button id="quest" type="button" hidden><img id="face" src="./img/teacher_face_normal.webp" alt=""><span id="ask1"></span></button><span id="bonus" hidden></span>
     <div id="sensei"><div><img class="normal" src="./img/teacher_normal.webp" alt=""><img class="talk" src="./img/teacher_talk.webp" alt=""><img class="happy" src="./img/teacher_happy.webp" alt=""><img class="wow" src="./img/teacher_wow.webp" alt=""><img class="think" src="./img/teacher_think.webp" alt=""><img class="cheer" src="./img/teacher_cheer.webp" alt=""><img class="pose" alt=""></div></div>
-    <div id="leaving" hidden><img src="./img/teacher_walk1.webp" alt=""><img src="./img/teacher_walk2.webp" alt=""></div>
+    <div id="hero"></div>
+    <div id="leaving" hidden><img src="./img/hero_walk1.webp" alt=""><img src="./img/hero_walk2.webp" alt=""></div>
     <div id="foe" hidden><i class="ray"></i><div class="act"><div class="hit"><div class="lean"><div class="flo"><img class="pre" alt=""><img class="back" alt=""><div class="bre"><img class="pic" alt=""><img class="blink" alt=""></div><img class="front" alt=""></div></div><div class="shell"><img alt=""><img alt=""></div></div></div><s class="veil"></s></div>
     <div id="boost" hidden><b>×1.5</b><i></i></div>
     <button id="tag" type="button" hidden></button><div id="foeMarks"></div><div id="plate" hidden></div>
@@ -40,7 +41,7 @@
     <div id="gauge"><i></i></div>
   </section>
   <div id="hints"><div id="track"></div><div id="next" hidden><button type="button"></button><button type="button"></button><button type="button"></button></div></div>
-  <div id="life"><i></i><i></i><s class="heart"></s><b></b><div id="mine"></div></div>
+  <div id="life"><i></i><i></i><s class="heart"></s><img id="meFace" src="./img/hero_face_normal.webp" alt=""><b></b><div id="mine"></div></div>
   <div id="board"></div>
   <button id="palBtn" type="button" hidden></button>
   <button id="join" type="button"></button>
@@ -72,7 +73,7 @@
 </div>
 <div id="invite" class="panel dim" hidden><div class="card"><img src="./img/teacher_together.webp" alt=""><p data-t="invite"></p><button id="inviteYes" type="button" class="big" data-t="practice"></button><button id="inviteNo" type="button" class="sub" data-t="playNow"></button></div></div>
 <div id="map" class="panel" hidden>
-  <div id="sea"><div id="walker" data-step="1"><span><img src="./img/teacher_walk1.webp" alt=""><img src="./img/teacher_walk2.webp" alt=""></span></div></div>
+  <div id="sea"><div id="walker" data-step="1"><span><img src="./img/hero_walk1.webp" alt=""><img src="./img/hero_walk2.webp" alt=""></span></div></div>
   <header><button id="toTitle" type="button" class="icon"></button><h2 data-t="map"></h2><div id="stars"><img src="./img/star_on.webp" alt=""><span id="starSum"></span></div></header>
   <div id="modes"><button id="rush" type="button"></button><button id="chainBtn" type="button"></button></div>
 </div>
@@ -89,7 +90,7 @@
     <button id="mute" type="button" class="icon"></button>
 </div></div></div>
 <div id="meet" class="panel" hidden><div id="meetDark"></div><div id="meetArt"><i class="ray"></i><div class="flo"><img class="pre" alt=""><img class="back" alt=""><div class="bre"><img class="pic" alt=""><img class="blink" alt=""></div><img class="front" alt=""></div><s class="veil"></s></div><div id="meetSide"><b id="meetName"></b><div id="meetAct" class="act"><p id="meetRule"></p><button id="meetGo" type="button" class="big"></button><button id="meetLater" type="button" class="sub"></button></div></div></div>
-<div id="result" class="panel dim" hidden><div class="card"><img id="resFoe" alt=""><h2></h2><div class="goals"></div><div id="resRest"><i></i><span></span></div><div id="resSay"><img src="./img/teacher_point_right.webp" alt=""><p></p></div><div class="act"><button id="resMain" type="button" class="big"></button><div class="row"><button id="resAgain" type="button" class="sub"></button><button id="resMap" type="button" class="sub" data-t="toMap"></button></div></div></div></div>
+<div id="result" class="panel dim" hidden><div class="card"><div id="resPic"><img id="resHero" src="./img/hero_win.webp" alt=""><img id="resFoe" alt=""></div><h2></h2><div class="goals"></div><div id="resRest"><i></i><span></span></div><div id="resSay"><img src="./img/teacher_face_talk.webp" alt=""><p></p></div><div class="act"><button id="resMain" type="button" class="big"></button><div class="row"><button id="resAgain" type="button" class="sub"></button><button id="resMap" type="button" class="sub" data-t="toMap"></button></div></div></div></div>
 <div id="flash" hidden></div>
 <div id="trade" class="panel dim" hidden><div class="card"><div class="new1"></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg><div class="three"></div><button id="tradeKeep" type="button" class="sub"></button></div></div>
 <div id="end" class="panel dim" hidden><div class="card">
