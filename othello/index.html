@@ -41,7 +41,7 @@ button:disabled{opacity:.6}
  const hex=a=>[...new Uint8Array(a)].map(x=>x.toString(16).padStart(2,'0')).join(''),un=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
  // ひらがな・カタカナ・ぜんかく・すきまの ちがいは 気にしない
  const norm=s=>s.normalize('NFKC').replace(/\s/g,'').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
- let data;const load=()=>data||=fetch('game.bin?v=41a13143').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{data=null;throw new Error('net')});
+ let data;const load=()=>data||=fetch('game.bin?v=83a0794f').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{data=null;throw new Error('net')});
  const derive=async w=>hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(SALT),iterations:N},await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(w)),'PBKDF2',false,['deriveBits']),256));
  async function open(key){
   const d=await load(),k=await crypto.subtle.importKey('raw',un(key),'AES-GCM',false,['decrypt']);
