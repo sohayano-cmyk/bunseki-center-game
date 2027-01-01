@@ -41,13 +41,13 @@ button:disabled{opacity:.6}
  const hex=a=>[...new Uint8Array(a)].map(x=>x.toString(16).padStart(2,'0')).join(''),un=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
  // ひらがな・カタカナ・ぜんかく・すきまの ちがいは 気にしない
  const norm=s=>s.normalize('NFKC').replace(/\s/g,'').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
- let data;const load=()=>data||=fetch('game.bin?v=dd7aa4f7').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{data=null;throw new Error('net')});
+ let data;const load=()=>data||=fetch('game.bin?v=d84227a4').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{data=null;throw new Error('net')});
  const derive=async w=>hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(SALT),iterations:N},await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(w)),'PBKDF2',false,['deriveBits']),256));
  async function open(key){
   const d=await load(),k=await crypto.subtle.importKey('raw',un(key),'AES-GCM',false,['decrypt']);
   let html;try{html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12)))}catch{throw new Error('word')}
   try{localStorage.setItem(K,key)}catch{}
-  document.open();document.write(html);document.close();
+  document.open();document.write(html.replace('__KOEKEY__',key));document.close();
  }
  const form=t=>{$('f').hidden=false;$('b').disabled=false;say(t||'')};
  $('f').onsubmit=async e=>{e.preventDefault();if(!$('w').value.trim())return say('あいことばを いれてね');$('b').disabled=true;say('あけています…');
